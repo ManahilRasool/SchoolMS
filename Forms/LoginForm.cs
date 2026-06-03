@@ -15,6 +15,9 @@ namespace SchoolManagementSystem.Forms
             _userRepository = new UserRepository();
         }
 
+        //Bcrypt password hashing
+        //Username= admin and Passsword= admin123  selected as byDefault
+
         private void button1_Click(object sender, EventArgs e)
         {
             if (string.IsNullOrWhiteSpace(txtUsername.Text))
