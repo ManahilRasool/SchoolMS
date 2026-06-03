@@ -25,6 +25,8 @@ namespace SchoolManagementSystem.Forms
 
         void LoadTeacher()
         {
+            dataGridView1.DataSource = null;
+            dataGridView1.Columns.Clear();
             dataGridView1.DataSource = _teacherRepo.GetTeachersAsTable();
         }
 
@@ -129,6 +131,8 @@ namespace SchoolManagementSystem.Forms
             var dt = _teacherRepo.GetTeachersAsTable();
             if (!string.IsNullOrWhiteSpace(txtSearch.Text))
                 dt.DefaultView.RowFilter = $"Name LIKE '%{txtSearch.Text}%'";
+            dataGridView1.DataSource = null;
+            dataGridView1.Columns.Clear();
             dataGridView1.DataSource = dt;
         }
     }

@@ -14,6 +14,7 @@ namespace SchoolManagementSystem.Forms
         {
             InitializeComponent();
             _classRepo = new ClassRepository();
+           
         }
 
         void ClearFields()
@@ -25,6 +26,8 @@ namespace SchoolManagementSystem.Forms
 
         void LoadClasses()
         {
+            dataGridView1.DataSource = null;
+            dataGridView1.Columns.Clear();
             dataGridView1.DataSource = _classRepo.GetClassesAsTable();
 
         }
@@ -129,6 +132,8 @@ namespace SchoolManagementSystem.Forms
             var dt = _classRepo.GetClassesAsTable();
             if (!string.IsNullOrWhiteSpace(txtSearch.Text))
                 dt.DefaultView.RowFilter = $"ClassName LIKE '%{txtSearch.Text}%'";
+            dataGridView1.DataSource = null;
+            dataGridView1.Columns.Clear();
             dataGridView1.DataSource = dt;
         }
     }

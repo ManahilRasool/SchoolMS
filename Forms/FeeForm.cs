@@ -25,6 +25,8 @@ namespace SchoolManagementSystem.Forms
 
         void LoadFees()
         {
+            dataGridView1.DataSource = null;       // clear first
+            dataGridView1.Columns.Clear();         // remove designer columns
             dataGridView1.DataSource = _feeRepo.GetFeesAsTable();
         }
 
@@ -128,6 +130,8 @@ namespace SchoolManagementSystem.Forms
             var dt = _feeRepo.GetFeesAsTable();
             if (!string.IsNullOrWhiteSpace(txtSearch.Text))
                 dt.DefaultView.RowFilter = $"StudentName LIKE '%{txtSearch.Text}%'";
+            dataGridView1.DataSource = null;
+            dataGridView1.Columns.Clear();
             dataGridView1.DataSource = dt;
         }
     }
